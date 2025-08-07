@@ -1,0 +1,14 @@
+<!--
+ * events.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <event name="checkout_submit_before"> <!-- Configuration section -->
+        <observer name="DS_ERPInventoryPricing_order_place" instance="DS\ERPInventoryPricing\Observer\CheckBeforeOrderPlace"/>
+    </event>
+</config>

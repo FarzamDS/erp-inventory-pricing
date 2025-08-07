@@ -1,0 +1,26 @@
+<!--
+ * menu.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd"> <!-- Configuration section -->
+    <menu>
+        <add id="Kensium_ERPConnector::connectSalesPerson"
+             title="Contact to sales Person"
+             sortOrder="2" module="DS_ERPInventoryPricing"
+             resource="Kensium_Core::settings_erp"
+             parent="Kensium_Core::erpconector"
+             action="adminhtml/system_config/edit/section/erpconnector/"/>
+        <add id="DS_ERPInventoryPricing::shims"
+             title="SHIMS"
+             sortOrder="30" module="DS_ERPInventoryPricing"
+             resource="DS_ERPInventoryPricing::shims_productinventory"
+             parent="Magento_Catalog::inventory"
+             action="erpstockprice/shimsInventory/"/>
+    </menu>
+</config>

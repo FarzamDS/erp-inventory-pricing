@@ -1,0 +1,41 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <default> <!-- Configuration section -->
+        <erpconnector>
+            <connectsalesperson>
+                <enabledisable>1</enabledisable>
+                <connectselleremail><![CDATA[hello@gmail.com]]></connectselleremail>
+                <sender_email_identity>custom2</sender_email_identity>
+                <email_template>erpconnector_connectsalesperson_email_template</email_template>
+            </connectsalesperson>
+            <branch_location>
+                <default_branch_location>1</default_branch_location>
+            </branch_location>
+            <price_inventory_configuration>
+                <show_price_inventory_catalog>1</show_price_inventory_catalog>
+                <catalog_css_selector><![CDATA[.shopupply-theme span.trigger-product-price]]></catalog_css_selector>
+                <show_price_inventory_product>1</show_price_inventory_product>
+                <product_details_css_selector><![CDATA[.shopupply-theme span.trigger-product-price]]></product_details_css_selector>
+                <show_price_inventory_compare>1</show_price_inventory_compare>
+                <compare_css_selector><![CDATA[.shopupply-theme span.trigger-product-price]]></compare_css_selector>
+                <show_price_inventory_wishlist>1</show_price_inventory_wishlist>
+                <wishlist_css_selector><![CDATA[.shopupply-theme span.trigger-product-price]]></wishlist_css_selector>
+            </price_inventory_configuration>
+            <backorder_message>
+                <enable_backorder_message>1</enable_backorder_message>
+                <backorder_message_text><![CDATA[Backorder allow for this product.]]></backorder_message_text>
+            </backorder_message>
+            <cart_message>
+                <cart_message_text><![CDATA[This product is currently out of stock, please remove it from your cart to proceed with checkout.]]></cart_message_text>
+            </cart_message>
+        </erpconnector>
+    </default>
+</config>

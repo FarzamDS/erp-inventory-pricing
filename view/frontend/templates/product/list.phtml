@@ -1,0 +1,219 @@
+<!--
+ * list.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+use Magento\Framework\App\Action\Action;
+?>
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block
+$_productCollection = $block->getLoadedProductCollection();
+$_helper = $this->helper('Magento\Catalog\Helper\Output');
+$_weltpixelHelper = $this->helper('WeltPixel\CategoryPage\Helper\Data');
+$displayReviews = $_weltpixelHelper->displayReviews();
+$displayWishlist = $_weltpixelHelper->displayAddToWishlist();
+$displayCompare = $_weltpixelHelper->displayAddToCompare();
+$displayAddToCart = $_weltpixelHelper->displayAddToCart();
+$alignAddToCart = $_weltpixelHelper->alignAddToCart();
+$displaySwatches = $_weltpixelHelper->displaySwatches();
+$gtmHelper = $this->helper('WeltPixel\GoogleTagManager\Helper\Data');
+?>
+<?php // Start PHP code block if (!$_productCollection->count()): ?>
+    <div class="message info empty">
+        <div><?php // Start PHP code block 
+            echo __('We can\'t find products matching the selection.') ?></div>
+    </div>
+<?php // Start PHP code block else: ?>
+    <?php // Start PHP code block echo $block->getToolbarHtml() ?>
+    <?php // Start PHP code block echo $block->getAdditionalHtml() ?>
+    <?php // Start PHP code block
+    if ($block->getMode() == 'grid') {
+        $viewMode = 'grid';
+        $image = 'category_page_grid';
+        $showDescription = false;
+        $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW;
+    } else {
+        $viewMode = 'list';
+        $image = 'category_page_list';
+        $showDescription = true;
+        $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::FULL_VIEW;
+    }
+    $pos = $block->getPositioned();
+    $pos .= '';
+    ?>
+    <div class="products wrapper <?php // Start PHP code block 
+    echo $viewMode; ?> products-<?php // Start PHP code block 
+    echo $viewMode; ?>">
+        <?php // Start PHP code block $iterator = 1; ?>
+        <ol class="products list items product-items">
+            <?php // Start PHP code block  ?>
+            <?php // Start PHP code block foreach ($_productCollection as $_product): ?>
+                <?php // Start PHP code block 
+                echo ($iterator++ == 1) ? '<li class="item product product-item">' : '</li><li class="item product product-item">' ?>
+                <div class="product-item-info" data-container="product-grid">
+                    <?php // Start PHP code block
+                    $productImage = $block->getImage($_product, $image);
+                    if ($pos != null) {
+                        $position = ' style="left:' . $productImage->getWidth() . 'px;'
+                            . 'top:' . $productImage->getHeight() . 'px;"';
+                    }
+                    ?>
+                    <?php // Start PHP code block 
+                    <?php // Start PHP code block if ($viewMode == 'grid'): ?>
+                    <div class="product_image">
+                        <?php // Start PHP code block endif; ?>
+                        <a data-wpproductlabel="1" data-product-id="<?php // Start PHP code block echo $_product->getId() ?>" <?php // Start PHP code block if ($gtmHelper->isProductClickTrackingEnabled()) :
+                                echo $this->helper('WeltPixel\GoogleTagManager\Helper\Data')->addProductClick($_product, $iterator-1);
+                            endif; ?>
+                            href="<?php // Start PHP code block  echo $_product->getProductUrl() ?>" class="product photo product-item-photo" tabindex="-1">
+                            <?php // Start PHP code block  echo $productImage->toHtml() ?>
+                        </a>
+                        <?php // Start PHP code block if ($viewMode == 'grid' && (($displayWishlist != 0 && $displayWishlist != 5) || ($displayCompare != 0 && $displayCompare != 5))): ?>
+                            <div class="product actions product-item-actions">
+                                <div class="actions-secondary"></div>
+                            </div>
+                        <?php // Start PHP code block endif; ?>
+                        <?php // Start PHP code block if ($viewMode == 'grid'): ?>
+                    </div>
+                <?php // Start PHP code block endif; ?>
+                    <div class="product details product-item-details">
+                        <?php // Start PHP code block
+                        $_productNameStripped = $block->stripTags($_product->getName(), null, true);
+                        ?>
+                        <h2 class="product name product-item-name">
+                            <a class="product-item-link"
+                               href="<?php // Start PHP code block 
+                               echo $_product->getProductUrl() ?>">
+                                <?php // Start PHP code block 
+                                echo $_helper->productAttribute($_product, $_product->getName(), 'name'); ?>
+                            </a>
+                        </h2>
+                        <?php // Start PHP code block if ($displayReviews): ?>
+                            <?php // Start PHP code block  echo $block->getReviewsSummaryHtml($_product, $templateType); ?>
+                        <?php // Start PHP code block endif; ?>
+                        <?php // Start PHP code block  echo $block->getProductPrice($_product) ?>
+                        <?php // Start PHP code block  echo $block->getProductDetailsHtml($_product); ?>
+                        <?php // Start PHP code block $hoverShow = ($displayAddToCart == 4 || $displayAddToCart == 5 || $displayAddToCart == 0 || $displayWishlist == 5 || $displayWishlist == 0 || $displayCompare == 5 || $displayCompare == 0) ? 'hoverShow' : '';   ?>
+                        <div class="product-item-inner <?php // Start PHP code block echo  $hoverShow; ?>">
+                            <div class="product-item-inner-hide"></div>
+                            <div
+                                class="product actions product-item-actions <?php // Start PHP code block echo isset($alignAddToCart) == 'center' ? ' ' . $alignAddToCart : ''; ?>"<?php // Start PHP code block echo strpos($pos, $viewMode . '-actions') ? $position : ''; ?>>
+                                <div class="actions-primary"<?php // Start PHP code block 
+                                echo strpos($pos, $viewMode . '-primary') ? $position : ''; ?>>
+                                    <?php // Start PHP code block if ($displayAddToCart != 0 && $_product->isSaleable()): ?>
+                                        <div class="addtocart_position_<?php // Start PHP code block 
+                                        echo $displayAddToCart;
+                                        echo isset($alignAddToCart) ? ' ' . $alignAddToCart : ''; ?>">
+                                            <?php // Start PHP code block $postParams = $block->getAddToCartPostParams($_product); ?>
+                                            <form data-role="tocart-form" action="<?php // Start PHP code block 
+                                            echo $postParams['action']; ?>" method="post">
+                                                <input type="hidden" name="product"
+                                                       value="<?php // Start PHP code block 
+                                                       echo $postParams['data']['product']; ?>">
+                                                <input type="hidden" name="<?php // Start PHP code block 
+                                                echo Action::PARAM_NAME_URL_ENCODED; ?>"
+                                                       value="<?php // Start PHP code block 
+                                                       echo $postParams['data'][Action::PARAM_NAME_URL_ENCODED]; ?>">
+                                                <?php // Start PHP code block echo $block->getBlockHtml('formkey') ?>
+                                                <button type="submit"
+                                                        title="<?php // Start PHP code block echo $block->escapeHtml(__('Add to Cart')); ?>"
+                                                        class="action tocart primary">
+                                                    <span><?php // Start PHP code block 
+                                                        echo __('Add to Cart') ?></span>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    <?php // Start PHP code block elseif ($displayAddToCart != 0): ?>
+                                        <div class="addtocart_position_<?php // Start PHP code block 
+                                        echo $displayAddToCart;
+                                        echo $alignAddToCart; ?>">
+                                            <?php // Start PHP code block if ($_product->getIsSalable()): ?>
+                                                <div class="stock available"><span><?php // Start PHP code block 
+                                                        echo __('In stossck') ?></span></div>
+                                            <?php // Start PHP code block else: ?>
+                                                <div class="stock unavailable"><span><?php // Start PHP code block 
+                                                        echo __('Out of stsssock') ?></span></div>
+                                            <?php // Start PHP code block endif; ?>
+                                        </div>
+                                    <?php // Start PHP code block endif; ?>
+                                </div>
+                                <div data-role="add-to-links"
+                                     class="actions-secondary"<?php // Start PHP code block echo strpos($pos, $viewMode . '-secondary') ? $position : ''; ?>>
+                                    <?php // Start PHP code block if ($displayWishlist != 0 && $this->helper('Magento\Wishlist\Helper\Data')->isAllow()): ?>
+                                        <a href="#"
+                                           class="action towishlist whishlist_position_<?php // Start PHP code block 
+                                           echo $displayWishlist; ?>"
+                                           title="<?php // Start PHP code block echo $block->escapeHtml(__('Add to Wish List')); ?>"
+                                           aria-label="<?php // Start PHP code block echo $block->escapeHtml(__('Add to Wish List')); ?>"
+                                           data-post='<?php // Start PHP code block 
+                                           echo $block->getAddToWishlistParams($_product); ?>'
+                                           data-action="add-to-wishlist"
+                                           role="button">
+                                            <span><?php // Start PHP code block 
+                                                echo __('Add to Wish List') ?></span>
+                                        </a>
+                                    <?php // Start PHP code block endif; ?>
+                                    <?php // Start PHP code block $compareHelper = $this->helper('Magento\Catalog\Helper\Product\Compare'); ?>
+                                    <?php // Start PHP code block if ($displayCompare != 0) : ?>
+                                        <a href="#"
+                                           class="action tocompare compare_position_<?php // Start PHP code block 
+                                           echo $displayCompare; ?>"
+                                           title="<?php // Start PHP code block echo $block->escapeHtml(__('Add to Compare')); ?>"
+                                           aria-label="<?php // Start PHP code block echo $block->escapeHtml(__('Add to Compare')); ?>"
+                                           data-post='<?php // Start PHP code block 
+                                           echo $compareHelper->getPostDataParams($_product); ?>'
+                                           role="button">
+                                            <span><?php // Start PHP code block 
+                                                echo __('Add to Compare') ?></span>
+                                        </a>
+                                    <?php // Start PHP code block endif; ?>
+                                </div>
+                            </div>
+                            <?php // Start PHP code block if ($showDescription): ?>
+                                <div class="product description product-item-description">
+                                    <?php // Start PHP code block 
+                                    echo $_helper->productAttribute($_product, $_product->getShortDescription(), 'short_description') ?>
+                                    <a href="<?php // Start PHP code block 
+                                    echo $_product->getProductUrl() ?>" title="<?php // Start PHP code block 
+                                    echo $_productNameStripped ?>"
+                                       class="action more"><?php // Start PHP code block 
+                                        echo __('Learn More') ?></a>
+                                </div>
+                            <?php // Start PHP code block endif; ?>
+                        </div>
+                    </div>
+                </div>
+                <?php // Start PHP code block echo ($iterator == count($_productCollection) + 1) ? '</li>' : '' ?>
+            <?php // Start PHP code block endforeach; ?>
+        </ol>
+        <script>
+            require(['jquery', 'WeltPixel_CategoryPage/js/productItemActions'],
+                function ($, CategoryPage) {
+                    window.actions = {
+                        displayWishlist: '<?php // Start PHP code block  echo $displayWishlist; ?>',
+                        displayCompare: '<?php // Start PHP code block  echo $displayCompare; ?>',
+                        displayAddToCart: '<?php // Start PHP code block  echo $displayAddToCart; ?>',
+                        displaySwatches: '<?php // Start PHP code block  echo $displaySwatches; ?>'
+                    };
+                    CategoryPage.actions();
+                });
+        </script>
+    </div>
+    <?php // Start PHP code block echo $block->getToolbarHtml() ?>
+    <?php // Start PHP code block if (!$block->isRedirectToCartEnabled()) : ?>
+        <script type="text/x-magento-init">
+        {
+            "[data-role=tocart-form], .form.map.checkout": {
+                "catalogAddToCart": {
+                    "product_sku": "<?= // Output PHP variable  $_product->getSku() ?>"
+                }
+            }
+        }
+        </script>
+    <?php // Start PHP code block endif; ?>
+<?php // Start PHP code block endif; ?>

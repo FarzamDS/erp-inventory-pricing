@@ -1,0 +1,28 @@
+<!--
+ * product_stock_not_login.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$helper = $this->helper("Kensium\ERPStockPrice\Helper\Data");
+$block = $this->getLayout()->createBlock('Magento\Customer\Block\Account\AuthorizationLink');
+$storeSwitcher = $this->helper('Kensium\ToogleStore\Helper\Config');
+if (!$helper->isCustomerLoggedIn() && $storeSwitcher->isPhase2Enable() == 1) :
+    ?>
+    <div class="please-login-register">
+        <?php // Start PHP code block
+        echo __('Please %login or %register to view pricing and inventory.',
+            ['login' => '<a target="_parent"' . $block->getLinkAttributes() . '>Login</a>',
+                'register' => '<a target="_parent"' . $block->getLinkAttributes() . '>Register</a>']);
+        ?>
+    </div>
+<?php // Start PHP code block else: ?>
+    <?php // Start PHP code block if (!$helper->isCustomerLoggedIn()) : ?>
+        <div class="please-login-register">
+            <span><?= // Output PHP variable __('Call for Pricing');?></span>
+        </div>
+    <?php // Start PHP code block endif; ?>
+<?php // Start PHP code block endif; ?>

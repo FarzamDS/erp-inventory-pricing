@@ -1,0 +1,12 @@
+<!--
+ * email_templates.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <template id="erpconnector_connectsalesperson_email_template" label="Contact Seller" file="contact_seller.html" type="html" module="DS_ERPInventoryPricing" area="frontend"/> <!-- Configuration section -->
+</config>

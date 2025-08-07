@@ -1,0 +1,31 @@
+<!--
+ * final_price.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block
+$product = $block->getSaleableItem();
+$helper = $this->helper("Kensium\ERPStockPrice\Helper\Data");
+$block = $this->getLayout()->createBlock('Magento\Customer\Block\Account\AuthorizationLink');
+?>
+<?php // Start PHP code block if ($helper->isCustomerLoggedIn()) : ?>
+    <span class="price-container price-final_price">
+        <span class="price trigger-product-price price-wrapper-<?php // Start PHP code block  echo $product->getId(); ?>"
+              data-price-id="<?php // Start PHP code block  echo $product->getId(); ?>">
+            <div class="spinner"></div>
+        </span>
+    </span>
+<?php // Start PHP code block else : ?>
+    <span>
+         <a href="<?php // Start PHP code block  echo $block->getLinkAttributes(); ?>"
+            title="<?php // Start PHP code block  echo $block->escapeHtml( __( 'Sign in for pricing' ) ) ?>"
+            class="action tocart primary">
+             <?php // Start PHP code block  echo $block->escapeHtml( __( 'Sign in for pricing' ) ) ?>
+         </a>
+    </span>
+<?php // Start PHP code block endif; ?>

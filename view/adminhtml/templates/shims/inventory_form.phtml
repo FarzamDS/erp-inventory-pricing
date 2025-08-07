@@ -1,0 +1,14 @@
+<!--
+ * inventory_form.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block 
+?>
+<script type="text/javascript">
+    window.ADMIN_INVENTORY_CHECKER_ACCESS_KEY = "<?= // Output PHP variable $block->getLoggedInAdminAccessToken() ?>";   
+</script>
+<?= // Output PHP variable $this->getLayout()->createBlock("Magento\Cms\Block\Block")->setBlockId("shop_admin_shims_inventory_checker")->toHtml(); ?>

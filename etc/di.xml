@@ -1,0 +1,26 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd"> <!-- Configuration section -->
+    <preference for="Magento\InventorySales\Model\IsProductSalableCondition\BackOrderNotifyCustomerCondition"
+                type="DS\ERPInventoryPricing\Model\IsProductSalableCondition\BackOrderNotifyCustomerCondition" />
+    <type name="Magento\Checkout\Controller\Cart\Index">
+        <plugin name="update_cart_with_erp_response" type="DS\ERPInventoryPricing\Plugin\CheckCartPriceInventory" sortOrder="10" disabled="false"/>
+    </type>
+    <type name="Magento\Checkout\Controller\Index\Index">
+        <plugin name="update_checkout_with_erp_response" type="DS\ERPInventoryPricing\Plugin\CheckCheckoutPriceInventory" sortOrder="10" disabled="false"/>
+    </type>
+    <preference for="DS\ERPInventoryPricing\Api\ProductHandlerInterface" type="DS\ERPInventoryPricing\Model\Api\ProductHandler"/>
+    <preference for="DS\ERPInventoryPricing\Api\CategoryHandlerInterface" type="DS\ERPInventoryPricing\Model\Api\CategoryHandler"/>
+    <preference for="DS\ERPInventoryPricing\Api\InventoryHandlerInterface" type="DS\ERPInventoryPricing\Model\Api\InventoryHandler"/>
+    <preference for="DS\ERPInventoryPricing\Api\BrandsHandlerInterface" type="DS\ERPInventoryPricing\Model\Api\BrandsHandler"/>
+    <preference for="DS\ERPInventoryPricing\Api\SkuSearchHandlerInterface" type="DS\ERPInventoryPricing\Model\Api\SkuSearchHandler"/>
+    <preference for="DS\ERPInventoryPricing\Api\CustomerSearchHandlerInterface" type="DS\ERPInventoryPricing\Model\Api\CustomerSearchHandler"/>
+</config>

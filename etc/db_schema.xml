@@ -1,0 +1,16 @@
+<!--
+ * db_schema.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<schema xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote" resource="default" engine="innodb" comment="Quote">
+        <column xsi:type="smallint" name="is_negotiable_quote" unsigned="true" nullable="false" default="0" comment="Is Negotiable Quote"/>
+    </table>
+</schema>

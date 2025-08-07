@@ -1,0 +1,18 @@
+<!--
+ * sales_order_create_load_block_items.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <body>
+        <referenceBlock name="items_grid">
+            <argument name="method" xsi:type="string">setTemplate">
+                <argument name="template" xsi:type="string">DS_ERPInventoryPricing::order/create/items/grid.phtml</argument>
+            </action>
+        </referenceBlock>
+    </body>
+</page>

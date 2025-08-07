@@ -1,0 +1,20 @@
+<!--
+ * utility_url.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<script>
+    window.loadimgpath = '<?php // Start PHP code block echo $block->getViewFileUrl('images/loader-2.gif') ?>';
+</script>
+<div id="storeCatalogUrl" data-bind="scope:'storeCatalogUrl'" style="display: none;">
+    <script type="text/javascript">
+        window.storeCatalogUrl = <?php // Start PHP code block  echo \Zend_Json::encode($block->getConfig()); ?>;
+    </script>
+    <input name="hidden_catalog_display_configuration" id="hidden_price_inventory_configuration"
+           type="hidden" value='<?php // Start PHP code block echo $block->getPriceInventoryDisplayConfiguration(); ?>'>
+</div>

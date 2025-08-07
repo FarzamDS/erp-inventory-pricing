@@ -1,0 +1,33 @@
+<!--
+ * default.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <referenceBlock name="category.products.list" >
+                <argument name="method" xsi:type="string">setTemplate">
+                    <argument name='template' xsi:type='string'>DS_ERPInventoryPricing::product/list.phtml</argument>
+                </action>
+            </referenceBlock>
+            <block class="DS\ERPInventoryPricing\Block\Utility\StockPriceSyncUrl" name="price-sync-url"
+                   template="product/utility/utility_url.phtml">
+                <arguments>
+                    <argument name="jsLayout" xsi:type="array">
+                        <item name="components" xsi:type="array">
+                            <item name="priceSyncUrl" xsi:type="array">
+                                <item name="component" xsi:type="string">DS_ERPInventoryPricing/js/utility</item>
+                            </item>
+                        </item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

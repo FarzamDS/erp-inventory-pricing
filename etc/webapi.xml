@@ -1,0 +1,48 @@
+<!--
+ * webapi.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0" ?>
+<routes xmlns:xsi="http:
+	<route method="POST" url="/V1/erpstockprice/fetchProduct/post">
+		<service class="DS\ERPInventoryPricing\Api\ProductHandlerInterface" method="fetchProduct"/>
+		<resources>
+			<resource ref="admin"/>
+		</resources>
+	</route>
+	<route method="POST" url="/V1/erpstockprice/fetchAllCategories/post">
+		<service class="DS\ERPInventoryPricing\Api\CategoryHandlerInterface" method="fetchAllCategories"/>
+		<resources>
+			<resource ref="admin"/>
+		</resources>
+	</route>
+	<route method="POST" url="/V1/erpstockprice/shimsInventory/post">
+		<service class="DS\ERPInventoryPricing\Api\InventoryHandlerInterface" method="fetchInventory"/>
+		<resources>
+			<resource ref="admin"/>
+		</resources>
+	</route>
+	<route method="POST" url="/V1/erpstockprice/fetchAllBrands/post">
+		<service class="DS\ERPInventoryPricing\Api\BrandsHandlerInterface" method="fetchAllBrands"/>
+		<resources>
+			<resource ref="admin"/>
+		</resources>
+	</route>
+	<route method="POST" url="/V1/erpstockprice/searchForSkus/post">
+		<service class="DS\ERPInventoryPricing\Api\SkuSearchHandlerInterface" method="searchForSkus"/>
+		<resources>
+			<resource ref="admin"/>
+		</resources>
+	</route>
+	<route method="POST" url="/V1/erpstockprice/searchForCustomers/post">
+		<service class="DS\ERPInventoryPricing\Api\CustomerSearchHandlerInterface" method="searchForCustomers"/>
+		<resources>
+			<resource ref="admin"/>
+		</resources>
+	</route>
+</routes>
